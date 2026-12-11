@@ -36,10 +36,9 @@ src/
 │  ├─ hero/               the full-screen opening view
 │  │  ├─ Hero.tsx         puts the pieces below in place
 │  │  ├─ NameTag          top-left name + role
-│  │  ├─ CounterSign      panel with rolling counter
+│  │  ├─ NowPlaying       what you are listening to on Spotify
 │  │  ├─ QuickLinks       top-right round buttons
 │  │  ├─ SectionMenu      right-side menu (scrolls to sections)
-│  │  ├─ Badges           bottom-left sticker links
 │  │  ├─ LetsGoButton     bottom-right call to action
 │  │  └─ scenery/         dimmed photo slideshow + parallax
 │  ├─ sections/           About, Projects, Skills, Contact
@@ -85,3 +84,19 @@ To deploy on Vercel:
 
 The webcam only works on https pages (and on localhost).
 
+
+## Spotify now playing
+
+The panel in the top-left of the hero shows the song you're listening to on Spotify. When nothing is playing, it shows the last song you played.
+
+**Setup (one time)**
+1. Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) and create an app. Under **Redirect URIs**, add `http://127.0.0.1:3000/api/spotify/callback`. Tick **Web API**.
+2. Copy the app's **Client ID** and **Client secret** into `.env.local`:
+   ```
+   SPOTIFY_CLIENT_ID=...
+   SPOTIFY_CLIENT_SECRET=...
+   ```
+3. Run `npm run dev` and open [http://localhost:3000/api/spotify/login](http://localhost:3000/api/spotify/login). Allow access, and the page shows a `SPOTIFY_REFRESH_TOKEN=...` line. Add it to `.env.local` and restart the dev server.
+4. To deploy, add all three variables under **Settings → Environment Variables** on Vercel and redeploy.
+
+Until the refresh token is set, the panel says "Not listening right now". The login and callback pages only work locally.

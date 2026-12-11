@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // YouTube thumbnails, shown as the poster for project videos before they play
-    remotePatterns: [new URL("https://i.ytimg.com/vi/**")],
+    // YouTube thumbnails (project video posters) and Spotify album art (the now-playing panel)
+    remotePatterns: [new URL("https://i.ytimg.com/vi/**"), new URL("https://i.scdn.co/image/**")],
   },
   turbopack: {
     rules: {

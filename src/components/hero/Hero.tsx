@@ -2,10 +2,9 @@ import { site } from "@/content/site";
 import { listPhotos } from "@/lib/photos";
 import { Scenery } from "./scenery/Scenery";
 import { NameTag } from "./NameTag";
-import { CounterSign } from "./CounterSign";
+import { NowPlaying } from "./NowPlaying";
 import { QuickLinks } from "./QuickLinks";
 import { SectionMenu } from "./SectionMenu";
-import { Badges } from "./Badges";
 import { LetsGoButton } from "./LetsGoButton";
 
 // The full-screen opening view. Each piece below is its own component in this folder;
@@ -22,7 +21,7 @@ export function Hero() {
       {/* Top-left */}
       <div className="z-10 md:absolute md:top-8 md:left-12">
         <NameTag name={site.name} role={site.role} />
-        <CounterSign {...site.counter} />
+        <NowPlaying />
       </div>
 
       {/* Top-right */}
@@ -35,19 +34,10 @@ export function Hero() {
         <SectionMenu items={site.sections} />
       </nav>
 
-      {/* Bottom-left */}
-      <div className="z-10 md:absolute md:bottom-14 md:left-12">
-        <Badges items={site.badges} />
-      </div>
-
       {/* Bottom-right */}
       <div className="z-10 md:absolute md:right-14 md:bottom-14">
         <LetsGoButton {...site.cta} />
       </div>
-
-      <p className="caption z-10 text-soft [text-shadow:0_1px_3px_rgb(0_0_0/0.85)] md:absolute md:right-8 md:bottom-4">
-        {site.footer}
-      </p>
     </header>
   );
 }

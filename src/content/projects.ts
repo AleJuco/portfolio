@@ -54,6 +54,44 @@ export const projects: Project[] = [
     ],
   },
   {
+    // Drop images into public/projects/cycloidal-actuator/ and point `cover` / gallery `src` at them.
+    slug: "cycloidal-actuator",
+    title: "Cycloidal Reduction Gearbox",
+    blurb: "A 26:1 cycloidal gearbox designed as a low-profile, high-torque actuator for a robotic arm.",
+    year: "2026",
+    tags: ["SolidWorks", "FEA", "3D Printing", "Robotics"],
+    // cover: "/projects/cycloidal-actuator/cover.jpg",
+    links: [],
+    details: [
+      { label: "Role", value: "Solo project" },
+      { label: "Date", value: "August 2026" },
+      { label: "Reduction", value: "26:1" },
+      { label: "Motor", value: "NEMA 17 stepper" },
+      { label: "Torque efficiency", value: "~70%" },
+      { label: "Tools", value: "SolidWorks, SolidWorks FEA, FFF 3D printing" },
+    ],
+    story: [
+      {
+        heading: "Overview",
+        body: "I designed a 26:1 cycloidal reduction gearbox in SolidWorks, to use later as a low-profile, high-torque actuator in a robotic arm. A cycloidal drive gets a large reduction in one short, flat stage, which suits a robot joint.",
+      },
+      {
+        heading: "How it works",
+        body: "The motor spins an eccentric cam that makes a cycloidal disc wobble inside a ring of fixed pins. Because the disc has one fewer lobe than there are pins, each full turn of the input only advances the disc by a single lobe, giving the reduction in one compact stage.\n\nOutput pins passing through holes in the disc pick up its slow rotation and cancel out the wobble, so the output shaft turns smoothly on the same axis as the motor.",
+      },
+      {
+        heading: "Design and testing",
+        body: "I made the prototypes and their revisions on an FFF 3D printer. I tested each design with a NEMA 17 stepper and reached about 70% torque efficiency with very little backlash.\n\nI used SolidWorks FEA to check the stress on the roller pins and the outer ring, the parts that carry the most load in a cycloidal drive.",
+      },
+    ],
+    gallery: [
+      { caption: "Exploded CAD view" },
+      { caption: "FEA stress study of the roller pins and outer ring" },
+      { caption: "Printed prototype" },
+      { caption: "Testing with the NEMA 17 stepper" },
+    ],
+  },
+  {
     slug: "project-two",
     title: "Project Two",
     blurb: "One line on what it does and why it matters.",

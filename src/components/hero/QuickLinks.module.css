@@ -2,8 +2,8 @@
 .button {
   display: grid;
   place-items: center;
-  width: 2.9rem;
-  height: 2.9rem;
+  width: 4.5rem;
+  height: 4.5rem;
   border-radius: 50%;
   color: var(--text-soft);
   background: #1c1c1f;

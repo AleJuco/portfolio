@@ -2,9 +2,9 @@
 .button {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 2rem;
   width: 100%;
-  min-height: 3.9rem;
+  min-height: 5rem;
   padding: 0.6rem 1.4rem 0.6rem 1.1rem;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -38,7 +38,7 @@
 }
 
 .label {
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
